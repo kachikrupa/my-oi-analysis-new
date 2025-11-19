@@ -1,0 +1,27 @@
+# run_live.py
+import pandas as pd
+import time
+import os
+
+# REPLACE THIS WITH YOUR REAL LIVE DATA CODE
+def fetch_live_data():
+    return pd.DataFrame({
+        'Stock': ['CANBK', 'RELIANCE'],
+        'Strike': [140, 2400],
+        'Call_OI_live': [12000000, 5000000],
+        'Put_OI_live': [8000000, 4500000]
+    })
+
+def update():
+    df = fetch_live_data()
+    temp = "live_data/live_oi.csv.tmp"
+    final = "live_data/live_oi.csv"
+    df.to_csv(temp, index=False)
+    os.replace(temp, final)
+    print("Live updated:", time.strftime("%H:%M:%S"))
+
+if __name__ == "__main__":
+    print("Live updater started...")
+    while True:
+        update()
+        time.sleep(30)
